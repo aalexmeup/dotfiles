@@ -1,0 +1,84 @@
+/* Rose Pine Dawn for GTK4.
+ *
+ * The packaged rose-pine-gtk gtk-4.0 file is only @define-color and no
+ * widget rules. That's fine for libadwaita apps (nautilus, gnome-text-editor)
+ * — they bring their own stylesheet and just want recolouring, which is what
+ * this file does. But a theme stylesheet REPLACES GTK's built-in one, so
+ * plain-GTK4 apps (pavucontrol, regreet) end up with no widget rules at all:
+ * transparent background, unstyled text.
+ *
+ * Those two get adw-gtk3 per-app instead — GTK_THEME=adw-gtk3 in pavucontrol's
+ * .desktop, theme_name in regreet.toml — and the :root block below recolours
+ * it, since adw-gtk3 is driven by CSS custom properties rather than
+ * @define-color.
+ *
+ * Two things that look tidier but don't work:
+ *   - @import-ing adw-gtk3 here applies it to libadwaita apps too, stacking a
+ *     second copy of the widget rules on their own (nautilus list rows grow).
+ *   - Setting it globally via gsettings drags GTK3 along (settings.ini loses
+ *     to gsettings while xdg-desktop-portal is running), and adw-gtk3's GTK3
+ *     sheet hardcodes its palette, so it can't be recoloured back.
+ */
+
+@import url("file:///usr/share/themes/rose-pine-gtk/gtk-4.0/gtk.css");
+
+/* Rose Pine Dawn "surface" (#26233a) flattened to base, so file areas,
+ * sidebars and popovers stay uniform. */
+@define-color view_bg_color #191724;
+@define-color sidebar_bg_color #191724;
+@define-color sidebar_backdrop_color #191724;
+@define-color popover_bg_color #191724;
+
+:root {
+    /* accents */
+    --accent-bg-color: #9ccfd8;
+    --accent-fg-color: #191724;
+    --accent-color: #9ccfd8;
+
+    --destructive-bg-color: #eb6f92;
+    --destructive-fg-color: #191724;
+    --destructive-color: #eb6f92;
+
+    --success-bg-color: #9ccfd8;
+    --success-fg-color: #191724;
+    --success-color: #31748f;
+
+    --warning-bg-color: #f6c177;
+    --warning-fg-color: #e0def4;
+    --warning-color: #f6c177;
+
+    --error-bg-color: #eb6f92;
+    --error-fg-color: #191724;
+    --error-color: #eb6f92;
+
+    /* surfaces */
+    --window-bg-color: #191724;
+    --window-fg-color: #e0def4;
+
+    --view-bg-color: #191724;
+    --view-fg-color: #e0def4;
+
+    --headerbar-bg-color: #191724;
+    --headerbar-fg-color: #e0def4;
+    --headerbar-backdrop-color: #191724;
+
+    --card-bg-color: #1f1d2e;
+    --card-fg-color: #e0def4;
+
+    --dialog-bg-color: #191724;
+    --dialog-fg-color: #e0def4;
+
+    --popover-bg-color: #191724;
+    --popover-fg-color: #e0def4;
+
+    --sidebar-bg-color: #191724;
+    --sidebar-fg-color: #e0def4;
+    --sidebar-backdrop-color: #191724;
+
+    --secondary-sidebar-bg-color: #191724;
+    --secondary-sidebar-fg-color: #e0def4;
+    --secondary-sidebar-backdrop-color: #191724;
+
+    --thumbnail-bg-color: #1f1d2e;
+    --thumbnail-fg-color: #e0def4;
+}

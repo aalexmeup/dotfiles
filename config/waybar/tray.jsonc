@@ -1,0 +1,14 @@
+{
+  "output": "DP-3",
+  "name": "tray",
+  "layer": "top",
+  "position": "bottom",
+  "width": 232,
+  "height": 25,
+  "modules-center": ["tray"],
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 4,
+  },
+}

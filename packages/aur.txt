@@ -1,0 +1,14 @@
+ayugram-desktop-bin
+caelestia-firefox-theme
+claude-desktop-native
+darkly-bin
+driftwm
+equibop-bin
+lavat
+nordvpn-dinit
+pipette-desktop-bin
+proton-ge-custom-bin
+python-pywalfox
+qtengine
+rose-pine-gtk-theme
+xorg-server-tearfree

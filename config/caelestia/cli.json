@@ -1,0 +1,1 @@
+{ "theme": { "postHook": "python3 ~/.config/caelestia/transparency.py" } }

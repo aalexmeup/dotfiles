@@ -1,0 +1,370 @@
+# driftwm — ported from Hyprland (caelestia) binds, Rose Pine dark.
+# Validate after edits: driftwm --check-config   (reload: mod+ctrl+r)
+
+autostart = [
+    "foot --server",
+    "swayosd-server --top-margin 0.95 --style ~/.config/swayosd/style.css",
+    "~/.config/driftwm/scripts/swaync-launch.sh",
+    "waybar -c ~/.config/waybar/taskbar.jsonc -s ~/.config/waybar/taskbar.css",
+    "sleep 2 && waybar -c ~/.config/waybar/tray.jsonc -s ~/.config/waybar/tray.css",
+    "sleep 1 && ~/.config/driftwm/scripts/widgets/launch.sh",
+    "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+    "wl-paste --type text --watch cliphist store",
+    "wl-paste --type image --watch cliphist store",
+    "mpris-proxy",
+    "trash-empty 30",
+    "~/.config/driftwm/scripts/idle.sh",   # no-op until swayidle is installed
+    "rounded-corners --radius 10",
+]
+
+focus_follows_mouse = true
+window_placement = "auto"
+
+[session]
+restore_camera = true
+restore_windows = true
+restore_bookmarks = true
+
+[env]
+QT_QPA_PLATFORMTHEME = "qtengine"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+GTK_THEME = "rose-pine-gtk"
+_JAVA_AWT_WM_NONREPARENTING = "1"
+TERMINAL = "footclient"
+
+[input.keyboard]
+# Same as Hyprland: Polish + Russian, Alt+Shift to switch (tap binding below,
+# since grp:alt_shift_toggle would break alt+shift binds).
+layout = "pl,ru"
+variant = ","
+remember_layout_per_window = false
+repeat_rate = 30
+repeat_delay = 250
+
+[input.mouse]
+accel_profile = "flat"
+
+[zoom]
+reset_on_new_window = false
+
+[cursor]
+theme = "elementary"
+size = 24
+
+[decorations]
+bg_color = "#1f1d2e"
+fg_color = "#e0def4"
+border_width = 2
+border_color = "#1d5560"
+border_color_focused = "#5ef8ff"
+shadow = true
+
+[background]
+type = "shader"
+path = "~/.config/driftwm/wallpapers/cyan_sea.glsl"
+cache_shader = true
+
+[output.outline]
+color = "#5ef8ff"
+
+[mouse]
+decoration_resize_snapped = true
+decoration_fit_snapped = true
+
+[snap]
+gap = 8
+outer_gap = 12
+distance = 16
+
+[navigation]
+anchors = [[0,0]]
+camera_speed = 0.3
+
+[navigation.edge_pan]
+latency_ms = 200   # less accidental panning when crossing to the second monitor
+
+[effects]
+animation_speed = 0.5
+
+[keybindings]
+# ── Apps (Hyprland: SUPER+T/W/E, ALT+Q, SUPER+C) ──
+"mod+return" = "exec footclient"
+"mod+t" = "exec footclient"
+"alt+q" = "exec kitty"
+"mod+c" = "exec kitty --directory ~/Projects claude"
+"mod+w" = "exec firefox"
+"mod+e" = "exec thunar"
+"ctrl+alt+v" = "exec pwvucontrol"
+"ctrl+shift+Escape" = "exec footclient -a btop btop"
+
+# ── Launcher / shell (Hyprland: SUPER tap, CTRL+ALT+Del, SUPER+N, SUPER+L) ──
+"super" = "exec ~/.config/driftwm/scripts/spotlight.sh"
+"mod+d" = "exec ~/.config/driftwm/scripts/spotlight.sh"
+"mod+space" = "exec ~/.config/driftwm/scripts/spotlight.sh"
+"ctrl+alt+Delete" = "spawn ~/.config/driftwm/scripts/powermenu.sh"
+"mod+n" = "spawn swaync-client -t -sw"
+"ctrl+alt+c" = "spawn swaync-client -C -sw"
+"mod+l" = "spawn ~/.config/driftwm/scripts/lock.sh"
+"mod+shift+l" = "spawn loginctl suspend"
+"alt+shift" = "switch-layout next"
+"mod+ctrl+r" = "reload-config"
+
+# ── Windows ──
+"mod+q" = "close-window"
+"mod+shift+q" = "suspend-window"
+"mod+f" = "toggle-fullscreen"
+"mod+alt+f" = "fit-window"             # Hyprland: bordered fullscreen
+"mod+m" = "fit-window-snapped"
+"mod+g" = "fill-window"
+"mod+p" = "toggle-pin-to-screen"       # Hyprland: pin
+"mod+alt+backslash" = "toggle-pin-to-screen"   # Hyprland: PiP
+"mod+ctrl+backslash" = "center-window" # Hyprland: center
+"mod+x" = "focus-center"
+"mod+tab" = "zoom-to-fit"              # Hyprland: show desktop → canvas overview
+"mod+shift+tab" = "zoom-to-fit-snapped"
+"mod+alt+right" = "grow-window right"  # Hyprland: SUPER+ALT+arrows resize
+"mod+alt+left" = "shrink-window right"
+"mod+alt+down" = "grow-window down"
+"mod+alt+up" = "shrink-window down"
+"mod+ctrl+shift+left" = "send-to-output left"   # Hyprland: move to prev/next ws
+"mod+ctrl+shift+right" = "send-to-output right"
+
+# ── Canvas "workspaces": bookmarks 1-9 (Hyprland SUPER/+ALT/+SHIFT + N) ──
+# mod+N go · mod+alt+N / mod+shift+N send window · mod+ctrl+N save current view
+"mod+1" = "go-to-bookmark 1"
+"mod+alt+1" = "move-to-bookmark 1"
+"mod+shift+1" = "move-to-bookmark 1"
+"mod+ctrl+1" = "set-bookmark 1"
+"mod+2" = "go-to-bookmark 2"
+"mod+alt+2" = "move-to-bookmark 2"
+"mod+shift+2" = "move-to-bookmark 2"
+"mod+ctrl+2" = "set-bookmark 2"
+"mod+3" = "go-to-bookmark 3"
+"mod+alt+3" = "move-to-bookmark 3"
+"mod+shift+3" = "move-to-bookmark 3"
+"mod+ctrl+3" = "set-bookmark 3"
+"mod+4" = "go-to-bookmark 4"
+"mod+alt+4" = "move-to-bookmark 4"
+"mod+shift+4" = "move-to-bookmark 4"
+"mod+ctrl+4" = "set-bookmark 4"
+"mod+5" = "go-to-bookmark 5"
+"mod+alt+5" = "move-to-bookmark 5"
+"mod+shift+5" = "move-to-bookmark 5"
+"mod+ctrl+5" = "set-bookmark 5"
+"mod+6" = "go-to-bookmark 6"
+"mod+alt+6" = "move-to-bookmark 6"
+"mod+shift+6" = "move-to-bookmark 6"
+"mod+ctrl+6" = "set-bookmark 6"
+"mod+7" = "go-to-bookmark 7"
+"mod+alt+7" = "move-to-bookmark 7"
+"mod+shift+7" = "move-to-bookmark 7"
+"mod+ctrl+7" = "set-bookmark 7"
+"mod+8" = "go-to-bookmark 8"
+"mod+alt+8" = "move-to-bookmark 8"
+"mod+shift+8" = "move-to-bookmark 8"
+"mod+ctrl+8" = "set-bookmark 8"
+"mod+9" = "go-to-bookmark 9"
+"mod+alt+9" = "move-to-bookmark 9"
+"mod+shift+9" = "move-to-bookmark 9"
+"mod+ctrl+9" = "set-bookmark 9"
+
+# ── Screenshots / tools (Hyprland: Print, SUPER+SHIFT+S, SUPER+SHIFT+C) ──
+"Print" = "spawn grim - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
+"mod+shift+s" = "spawn grim -g \"$(slurp -d)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
+"mod+shift+alt+s" = "spawn grim -g \"$(slurp -d)\" - | tee ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png | wl-copy"
+"ctrl+Print" = "spawn driftwm msg screenshot window -o ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png && wl-copy -t image/png < \"$(ls -t ~/Pictures/Screenshots/*.png | head -1)\""
+"mod+shift+c" = "spawn hyprpicker -a"
+"mod+v" = "spawn ~/.config/driftwm/scripts/clipboard.sh"
+"mod+alt+v" = "spawn ~/.config/driftwm/scripts/clipboard.sh -d"
+"mod+period" = "spawn pkill -x fuzzel || caelestia emoji -p"
+
+# ── Media / volume (swayosd shows the OSD) ──
+"XF86AudioRaiseVolume" = "spawn swayosd-client --output-volume raise --max-volume 100"
+"XF86AudioLowerVolume" = "spawn swayosd-client --output-volume lower"
+"XF86AudioMute" = "spawn swayosd-client --output-volume mute-toggle"
+"mod+shift+m" = "spawn swayosd-client --output-volume mute-toggle"   # Hyprland: mute
+"XF86AudioMicMute" = "spawn swayosd-client --input-volume mute-toggle"
+"XF86AudioPlay" = "spawn playerctl play-pause"
+"XF86AudioPause" = "spawn playerctl play-pause"
+"XF86AudioNext" = "spawn playerctl next"
+"XF86AudioPrev" = "spawn playerctl previous"
+"XF86AudioStop" = "spawn playerctl stop"
+"mod+ctrl+space" = "spawn playerctl play-pause"
+"mod+ctrl+equal" = "spawn playerctl next"
+"mod+ctrl+minus" = "spawn playerctl previous"
+"mod+ctrl+BackSpace" = "spawn playerctl stop"
+"XF86MonBrightnessUp" = "spawn swayosd-client --brightness raise"
+"XF86MonBrightnessDown" = "spawn swayosd-client --brightness lower"
+
+# ── Power ──
+"mod+alt+shift+q" = "spawn ~/.config/driftwm/scripts/powermenu.sh"
+
+# Hyprland: SUPER+LMB move, SUPER+RMB resize
+[mouse.on-window]
+"mod+left" = "move-window"
+"mod+shift+left" = "move-snapped-windows"
+"mod+right" = "resize-window"
+"mod+shift+right" = "resize-window-snapped"
+"alt+middle" = "fill-window"
+"alt+left" = "none"          # leave alt+drag to apps
+"alt+shift+left" = "none"
+"alt+right" = "none"
+"alt+shift+right" = "none"
+
+# Shared defaults for all drift-* widgets (sticky-on flags, last-wins scalars)
+[[window_rules]]
+app_id = "drift-*"
+widget = true
+decoration = "minimal"
+
+[[window_rules]]
+app_id = "drift-clock"
+position = [-79, 195]
+size = [315, 140]
+
+[[window_rules]]
+app_id = "drift-stats"
+position = [-79, -1]
+size = [315, 240]
+
+[[window_rules]]
+app_id = "drift-canvas"
+position = [-114, -177]
+size = [245, 100]
+
+[[window_rules]]
+app_id = "drift-layout"
+position = [51, -177]
+size = [74, 100]
+
+[[window_rules]]
+app_id = "drift-calendar"
+position = [190, -1]
+size = [211, 240]
+
+[[window_rules]]
+app_id = "drift-weather"
+position = [190, 195]
+size = [211, 140]
+
+[[window_rules]]
+app_id = "drift-notif"
+position = [195, -177]
+size = [206, 100]
+
+[[window_rules]]
+app_id = "drift-power"
+position = [276, -247]
+size = [39, 29]
+
+[[window_rules]]
+app_id = "drift-power-menu"
+position = [276, -361]
+decoration = "server"
+
+# Waybar — taskbar (left vertical bar)
+[[window_rules]]
+app_id = "taskbar"
+position = [-269, 19]
+widget = true
+border_width = 2
+corner_radius = 10
+
+# Waybar — tray (bottom horizontal bar)
+[[window_rules]]
+app_id = "tray"
+position = [132, -247]
+widget = true
+border_width = 2
+corner_radius = 10
+
+# Cosmic settings: hide winit window helper and apply fixed window size
+[[window_rules]]
+title = "winit window"
+widget = true
+
+[[window_rules]]
+app_id = "com.system76.CosmicSettings"
+size = [500, 725]
+
+[[window_rules]]
+app_id = "org.gnome.Papers"
+size = [800, 900]
+
+# Zed notification
+[[window_rules]]
+app_id = "dev.zed.Zed"
+title = ""
+pinned_to_screen = true
+position = [600, -465]
+focus_on_open = false
+
+# Server side decoration
+[[window_rules]]
+app_id = "org.telegram.desktop"
+decoration = "server"
+
+[[window_rules]]
+app_id = "org.telegram.desktop"
+title = "Media viewer"
+decoration = "none"
+opacity = 0.999
+
+[[window_rules]]
+app_id = "zen"
+title = "Picture-in-Picture"
+pinned_to_screen = true
+position = [540, -350]
+size = [570, 320]
+decoration = "none"
+
+[[window_rules]]
+app_id = "Alacritty"
+suspend_on_close = false
+opacity = 0.8
+blur = true
+
+[[window_rules]]
+app_id = "footclient"
+restore_windows = false
+decoration = "minimal"
+
+[[window_rules]]
+app_id = "REAPER"
+decoration = "minimal"
+
+[[window_rules]]
+app_id = "btop"
+size = [1200, 750]
+
+[[window_rules]]
+app_id = "firefox"
+title = "Picture-in-Picture"
+pinned_to_screen = true
+decoration = "none"
+
+[[window_rules]]
+app_id = "pwvucontrol"
+size = [800, 600]
+
+[[window_rules]]
+app_id = "/^(polkit-gnome-authentication-agent-1|xdg-desktop-portal-gtk)$/"
+decoration = "server"
+
+# Steam games: fullscreen on the ultrawide
+[[window_rules]]
+app_id = "/^steam_app_\\d+$/"
+output = "DP-3"
+
+# Monitors (same as Hyprland): Samsung ultrawide left @165, LG right
+[[outputs]]
+name = "DP-3"
+mode = "3440x1440@165"
+position = [0, 0]
+scale = 1.0
+
+[[outputs]]
+name = "HDMI-A-2"
+mode = "1920x1080@60"
+position = [3440, 0]
+scale = 1.0
