@@ -17,14 +17,30 @@ esac
 
 log() { printf '\033[1;96m==>\033[0m %s\n' "$*"; }
 
+enable_multilib() {
+  # Artix calls it [lib32], Arch calls it [multilib]; needed for steam, wine, etc.
+  local repo=multilib
+  [ -f /etc/artix-release ] && repo=lib32
+  if grep -q "^#\[$repo\]" /etc/pacman.conf; then
+    log "Enabling [$repo] repo"
+    sudo sed -i "/^#\[$repo\]/,/^#Include/ s/^#//" /etc/pacman.conf
+  fi
+}
+
 install_packages() {
+  enable_multilib
   log "Updating system and installing repo packages"
   sudo pacman -Syu --needed --noconfirm base-devel git rsync
-  # skip anything not in the configured repos (e.g. Arch-only vs Artix-only names)
-  mapfile -t avail < <(comm -12 <(sort packages/pacman.txt) <(pacman -Slq | sort -u))
-  missing=$(comm -23 <(sort packages/pacman.txt) <(printf '%s\n' "${avail[@]}"))
-  [ -n "$missing" ] && echo "not in repos, skipped: $(echo $missing)"
+  # Only ask pacman for names your repos actually have (Artix-only vs Arch-only, chaotic-aur, ...)
+  mapfile -t avail < <(comm -12 <(sort -u packages/pacman.txt) <(pacman -Slq | sort -u))
+  mapfile -t missing < <(comm -23 <(sort -u packages/pacman.txt) <(printf '%s\n' "${avail[@]}"))
   sudo pacman -S --needed --noconfirm "${avail[@]}"
+
+  # rust-based AUR packages (driftwm) need a toolchain
+  if command -v rustup >/dev/null && ! rustup default >/dev/null 2>&1; then
+    log "Setting rustup default toolchain"
+    rustup default stable
+  fi
 
   local helper
   helper=$(command -v paru || command -v yay || true)
@@ -36,9 +52,22 @@ install_packages() {
     rm -rf "$tmp"
     helper=yay
   fi
-  log "Installing AUR packages with $(basename "$helper")"
-  "$helper" -S --needed --noconfirm $(grep -v '^yay\(-bin\)\?$\|^paru' packages/aur.txt) || \
-    echo "some AUR packages failed; re-run: $helper -S --needed - < packages/aur.txt"
+
+  # AUR list + repo packages we couldn't find (they usually came from chaotic-aur/cachyos,
+  # which mirror the AUR). Keyrings/mirrorlists are skipped, and off Artix so are dinit/artix bits.
+  local skip='-keyring$|-mirrorlist$|^(yay|paru)(-bin)?$'
+  [ -f /etc/artix-release ] || skip+='|-dinit$|^artix-'   # Artix-only bits on other distros
+  mapfile -t aur < <( { cat packages/aur.txt; printf '%s\n' "${missing[@]}"; } \
+    | grep -vE -- "$skip" | sort -u)
+  log "Installing ${#aur[@]} AUR packages with $(basename "$helper")"
+  "$helper" -S --needed --noconfirm "${aur[@]}" || true
+
+  mapfile -t failed < <(for p in "${aur[@]}"; do pacman -Q "$p" >/dev/null 2>&1 || echo "$p"; done)
+  [ ${#failed[@]} -gt 0 ] && echo "could not install: ${failed[*]}"
+  if [ -s packages/manual.txt ]; then
+    echo "built by hand, install these yourself: $(tr '\n' ' ' < packages/manual.txt)"
+  fi
+  return 0
 }
 
 install_configs() {

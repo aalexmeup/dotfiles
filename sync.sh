@@ -33,5 +33,11 @@ for f in "${HOME_FILES[@]}"; do [ -e "$HOME/$f" ] && cp -a "$HOME/$f" "home/$f";
 for i in "${ICONS[@]}"; do rsync -a --delete "$HOME/.local/share/icons/$i/" "icons/$i/"; done
 
 pacman -Qqen > packages/pacman.txt   # explicitly installed, from repos
-pacman -Qqem > packages/aur.txt      # explicitly installed, AUR / foreign
+# foreign packages: split into ones on the AUR and ones you built by hand
+mapfile -t foreign < <(pacman -Qqem)
+query=$(printf '&arg[]=%s' "${foreign[@]}")
+on_aur=$(curl -fsS "https://aur.archlinux.org/rpc/v5/info?${query#&}" \
+  | python -c 'import json,sys; print("\n".join(r["Name"] for r in json.load(sys.stdin)["results"]))' | sort)
+comm -12 <(printf '%s\n' "${foreign[@]}" | sort) <(echo "$on_aur") > packages/aur.txt
+comm -23 <(printf '%s\n' "${foreign[@]}" | sort) <(echo "$on_aur") > packages/manual.txt
 echo "synced. review with: git status"

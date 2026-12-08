@@ -1,6 +1,4 @@
 ayugram-desktop-bin
-caelestia-firefox-theme
-claude-desktop-native
 darkly-bin
 driftwm
 equibop-bin
